@@ -1,59 +1,257 @@
-# Ngs
+# ngs-accordion
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.7.
+A lightweight, accessible, and fully standalone Angular accordion component built with Angular Signals.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- ✅ Angular Standalone Components
+- ✅ Signal-based state management
+- ✅ Single or multiple panel expansion
+- ✅ Nested accordions support
+- ✅ Custom header templates
+- ✅ Custom content templates
+- ✅ Accessible (ARIA support)
+- ✅ CSS Custom Properties for theming
+- ✅ OnPush change detection
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Installation
 
 ```bash
-ng generate --help
+npm install ngs-accordion
 ```
 
-## Building
+## Import
 
-To build the project run:
-
-```bash
-ng build
+```ts
+import {
+  NgsAccordionGroup,
+  NgsAccordionPanel,
+  AccordionHeader,
+  AccordionContent
+} from 'ngs-accordion';
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
+```ts
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [
+    NgsAccordionGroup,
+    NgsAccordionPanel,
+    AccordionHeader,
+    AccordionContent
+  ],
+  templateUrl: './app.html',
+})
+export class App {}
 ```
 
-## Running end-to-end tests
+---
 
-For end-to-end (e2e) testing, run:
+## Basic Usage
 
-```bash
-ng e2e
+```html
+<ngs-accordion-group [multi]="true">
+  <ngs-accordion-panel title="Section 1">
+    <ng-template accordionContent>
+      Content for section 1
+    </ng-template>
+  </ngs-accordion-panel>
+
+  <ngs-accordion-panel title="Section 2">
+    <ng-template accordionContent>
+      Content for section 2
+    </ng-template>
+  </ngs-accordion-panel>
+</ngs-accordion-group>
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+---
 
-## Additional Resources
+## Custom Header Template
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Use `accordionHeader` to fully customize the header content.
+
+```html
+<ngs-accordion-panel title="Fallback Title">
+  <ng-template accordionHeader>
+    <strong>🚀 Custom Header</strong>
+  </ng-template>
+
+  <ng-template accordionContent>
+    Custom content
+  </ng-template>
+</ngs-accordion-panel>
+```
+
+If a custom header template is provided, the `title` input becomes optional.
+
+---
+
+## Nested Accordions
+
+Nested accordions are fully supported.
+
+```html
+<ngs-accordion-group [multi]="false">
+  <ngs-accordion-panel title="Parent">
+    <ng-template accordionContent>
+
+      <ngs-accordion-group [multi]="true">
+        <ngs-accordion-panel title="Child 1">
+          <ng-template accordionContent>
+            Child content 1
+          </ng-template>
+        </ngs-accordion-panel>
+
+        <ngs-accordion-panel title="Child 2">
+          <ng-template accordionContent>
+            Child content 2
+          </ng-template>
+        </ngs-accordion-panel>
+      </ngs-accordion-group>
+
+    </ng-template>
+  </ngs-accordion-panel>
+</ngs-accordion-group>
+```
+
+---
+
+## Group Configuration
+
+### `multi`
+
+Controls whether multiple panels can remain open simultaneously.
+
+| Input | Type | Default |
+|---------|------|---------|
+| multi | boolean | false |
+
+### Single Expansion
+
+```html
+<ngs-accordion-group [multi]="false">
+```
+
+Only one panel can be open at a time.
+
+### Multiple Expansion
+
+```html
+<ngs-accordion-group [multi]="true">
+```
+
+Multiple panels can remain open simultaneously.
+
+---
+
+## Panel Inputs
+
+### `title`
+
+Header text displayed when no custom header template is supplied.
+
+```html
+<ngs-accordion-panel title="Settings">
+```
+
+### `cssClass`
+
+Apply additional CSS classes to the accordion root.
+
+```html
+<ngs-accordion-panel
+  title="Settings"
+  cssClass="my-custom-panel">
+</ngs-accordion-panel>
+```
+
+| Input | Type | Default |
+|---------|------|---------|
+| title | string | undefined |
+| cssClass | string | '' |
+
+---
+
+## Styling
+
+The component exposes CSS variables for easy customization.
+
+```css
+ngs-accordion-panel {
+  --ngs-accordion-bg: #111827;
+  --ngs-accordion-header-bg: #1f2937;
+  --ngs-accordion-header-text: #f9fafb;
+  --ngs-accordion-content-text: #d1d5db;
+  --ngs-accordion-border: 1px solid #374151;
+  --ngs-accordion-radius: 0.5rem;
+  --ngs-accordion-padding: 0.75rem 1rem;
+  --ngs-accordion-text: #f3f4f6;
+  --ngs-accordion-text-muted: #9ca3af;
+  --ngs-accordion-icon-color: #9ca3af;
+  --ngs-accordion-hover-bg: #374151;
+  --ngs-accordion-focus-ring: 0 0 0 2px rgba(99, 102, 241, 0.5);
+  --ngs-accordion-transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+```
+
+---
+
+## Accessibility
+
+The accordion includes:
+
+- ARIA-expanded state management
+- ARIA controls relationships
+- Keyboard support
+    - Enter
+    - Space
+- Region roles for content panels
+
+---
+
+## Requirements
+
+| Package | Version |
+|----------|----------|
+| Angular | 19+ |
+| TypeScript | 5+ |
+
+---
+
+## Example
+
+```html
+<ngs-accordion-group [multi]="true">
+  <ngs-accordion-panel title="Getting Started">
+    <ng-template accordionContent>
+      Welcome to ngs-accordion.
+    </ng-template>
+  </ngs-accordion-panel>
+
+  <ngs-accordion-panel title="Advanced">
+    <ng-template accordionHeader>
+      ⚡ Advanced Settings
+    </ng-template>
+
+    <ng-template accordionContent>
+      Configure advanced options here.
+    </ng-template>
+  </ngs-accordion-panel>
+</ngs-accordion-group>
+```
+
+---
+
+## License
+
+MIT License
+
+## Contributing
+
+Issues and pull requests are welcome.
+
+---
+
+Built with ❤️ for Angular developers.

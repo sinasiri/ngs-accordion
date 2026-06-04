@@ -1,0 +1,65 @@
+:host {
+    --ngs-accordion-bg: #ffffff;
+    --ngs-accordion-header-bg: #f8fafc;
+    --ngs-accordion-border: 1px solid #e2e8f0;
+    --ngs-accordion-radius: 0.5rem;
+    --ngs-accordion-padding: 0.75rem 1rem;
+    --ngs-accordion-text: #0f172a;
+    --ngs-accordion-text-muted: #64748b;
+    --ngs-accordion-icon-color: #64748b;
+    --ngs-accordion-hover-bg: #f1f5f9;
+    --ngs-accordion-focus-ring: 0 0 0 3px rgba(59, 130, 246, 0.3);
+    --ngs-accordion-transition: 200ms ease;
+
+    display: block;
+    font-family: inherit;
+}
+
+.ngs-accordion {
+    background: var(--ngs-accordion-bg);
+    border: var(--ngs-accordion-border);
+    border-radius: var(--ngs-accordion-radius);
+    overflow: hidden;
+}
+
+.ngs-accordion__header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: var(--ngs-accordion-padding);
+    background: var(--ngs-accordion-header-bg);
+    border: none;
+    cursor: pointer;
+    color: var(--ngs-accordion-text);
+    font-size: 1rem;
+    font-weight: 500;
+    text-align: left;
+    transition: background-color var(--ngs-accordion-transition);
+}
+
+.ngs-accordion__header:hover {
+    background: var(--ngs-accordion-hover-bg);
+}
+
+.ngs-accordion__header:focus-visible {
+    outline: none;
+    box-shadow: var(--ngs-accordion-focus-ring);
+}
+
+.ngs-accordion__icon {
+    color: var(--ngs-accordion-icon-color);
+    font-size: 0.75rem;
+    transition: transform var(--ngs-accordion-transition);
+    flex-shrink: 0;
+}
+
+.ngs-accordion__header[aria-expanded="true"] .ngs-accordion__icon {
+    transform: rotate(90deg);
+}
+
+.ngs-accordion__content {
+    padding: var(--ngs-accordion-padding);
+    border-top: var(--ngs-accordion-border);
+    color: var(--ngs-accordion-text);
+}

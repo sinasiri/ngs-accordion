@@ -1,0 +1,32 @@
+<div class="ngs-accordion" [class]="cssClass()">
+  <button
+    type="button"
+    class="ngs-accordion__header"
+    (click)="toggle()"
+    (keydown.enter)="toggle()"
+    (keydown.space)="toggle(); $event.preventDefault()"
+    [attr.aria-expanded]="isOpen()"
+    [attr.aria-controls]="contentId"
+  >
+    <span class="ngs-accordion__icon" aria-hidden="true">
+      {{ isOpen() ? '▼' : '▶' }}
+    </span>
+    <span class="ngs-accordion__title">
+      @if (header()?.templateRef) {
+        <ng-container [ngTemplateOutlet]="header()?.templateRef"></ng-container>
+      } @else {
+        {{ title() }}
+      }
+    </span>
+  </button>
+
+  @if (isOpen()) {
+    <div
+      class="ngs-accordion__content"
+      [id]="contentId"
+      role="region"
+      [attr.aria-labelledby]="contentId + '-header'">
+      <ng-container [ngTemplateOutlet]="content()?.templateRef"></ng-container>
+    </div>
+  }
+</div>

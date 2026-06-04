@@ -7,6 +7,10 @@
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,
+    "baseUrl": "./",
+    "paths": {
+      "ngs-accordion": ["./dist/ngs-accordion"]
+    },
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true,
     "isolatedModules": true,
@@ -21,5 +25,19 @@
     "strictInputAccessModifiers": true,
     "strictTemplates": true
   },
-  "files": []
+  "files": [],
+  "references": [
+    {
+      "path": "./projects/ngs-accordion/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/ngs-accordion/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/ngs-accordion-demo/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/ngs-accordion-demo/tsconfig.spec.json"
+    }
+  ]
 }

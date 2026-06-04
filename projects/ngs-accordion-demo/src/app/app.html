@@ -1,0 +1,31 @@
+<ngs-accordion-group [multi]="true">
+  <ngs-accordion-panel title="title test 1">
+    <ng-template accordionContent>
+      content 1
+    </ng-template>
+  </ngs-accordion-panel>
+
+  <ngs-accordion-panel title="title test 2">
+    <ng-template accordionHeader>
+      test 1
+    </ng-template>
+    <ng-template accordionContent>
+      <ngs-accordion-group [multi]="false">
+        <ngs-accordion-panel title="title nest test 1">
+          <ng-template accordionContent>
+            content nest 1
+          </ng-template>
+        </ngs-accordion-panel>
+
+        <ngs-accordion-panel title="title nest test 2">
+          <!--    <ng-template libAccordionHeader>-->
+          <!--      header template 2-->
+          <!--    </ng-template>-->
+          <ng-template accordionContent>
+            content nest 2
+          </ng-template>
+        </ngs-accordion-panel>
+      </ngs-accordion-group>
+    </ng-template>
+  </ngs-accordion-panel>
+</ngs-accordion-group>
